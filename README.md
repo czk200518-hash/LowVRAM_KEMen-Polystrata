@@ -25,7 +25,6 @@ Skill 中的数字和开关都只是参考案例，不是默认答案。执行 A
 | `QUICKSTART.md` | 如何使用和安装这份 Skill |
 | `TECHNICAL_REPORT.md` | 真实两段会话调优案例的详细技术报告（仅供参考） |
 | `LICENSE` | PolyForm Noncommercial License 1.0.0（仅限非商业使用） |
-| `.gitignore` | 忽略常见临时文件 |
 
 ## 快速使用
 
@@ -47,7 +46,7 @@ DSH 本地安装：把 `SKILL.md` 放到
 
 ## 参考案例摘要
 
-案例来自 4 GiB RTX 3050 Laptop + 32 GiB RAM 上的 Qwen4-35B-A3B IQ4_XS（KVMem + PolyStrata）。按前序会话的 IQ4_XS 阶段开始：
+数据来自 4 GiB RTX 3050 Laptop + 32 GB RAM 上的 Qwen4-35B-A3B IQ4_XS（KVMem + PolyStrata）。
 
 | 阶段 | 预填充 / 输出 tok/s |
 |---|---:|
@@ -57,10 +56,10 @@ DSH 本地安装：把 `SKILL.md` 放到
 | 本次接手 128K 基线 | 563.1 / 51.5 |
 | 本次最终 128K | 最佳 705.7 / 69.6；最近 677.4 / 69.3 |
 
-**边界**：128K 没有可重复双项 +30%；最终配置只是该机器/模型上的最佳折中，不保证其他硬件或模型得到相同数字。详见 `TECHNICAL_REPORT.md`。
+128K 没有可重复双项 +30%；最终配置只是该机器/模型上的最佳折中，不保证其他硬件或模型得到相同数字。详见 `TECHNICAL_REPORT.md`。
 
 ## 许可证与范围
 
-- 本仓库采用 **PolyForm Noncommercial License 1.0.0**：允许个人、教育机构、非营利组织等在非商业目的下使用、修改和分发，须保留许可证与声明；**商业使用必须另行取得作者授权**。
+- 本仓库采用 **PolyForm Noncommercial License 1.0.0**：允许个人、教育机构、非营利组织等在非商业目的下使用、修改和分发，须保留许可证与声明。
 - 该许可限制商业用途，因此属于源码公开/非商业许可，**不是 OSI 定义的开源许可证**。
 - 本仓库不包含模型、worker 二进制或凭据。
