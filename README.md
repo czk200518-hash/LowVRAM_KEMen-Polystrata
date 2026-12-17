@@ -46,7 +46,7 @@ DSH 本地安装：把 `SKILL.md` 放到
 
 ## 参考案例摘要
 
-案例来自 4 GiB RTX 3050 Laptop + 31.6 GiB RAM 上的 Qwen4-35B-A3B IQ4_XS（KVMem + PolyStrata）。按前序会话的 IQ4_XS 阶段开始：
+案例来自 4 GiB RTX 3050 Laptop + 32 GiB RAM 上的 Qwen4-35B-A3B IQ4_XS（KVMem + PolyStrata）。按前序会话的 IQ4_XS 阶段开始：
 
 | 阶段 | 预填充 / 输出 tok/s |
 |---|---:|
