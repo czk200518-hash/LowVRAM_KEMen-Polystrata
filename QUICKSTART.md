@@ -22,8 +22,4 @@ Copy-Item .\SKILL.md "$HOME\.dsh\skills\low-vram-llm-inference-tuning\SKILL.md"
 
 之后直接提到 `low-vram-llm-inference-tuning`。
 
-## 一键上传
-
-双击 [一键上传到GitHub.bat](一键上传到GitHub.bat)，按提示输入 GitHub 空仓库 HTTPS 地址；或参见 [README.md](README.md) 的命令行方式。
-
 详细案例与边界见 [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md)。
