@@ -48,7 +48,7 @@ DSH 本地安装：把 `SKILL.md` 放到
 
 ## 参考案例摘要
 
-案例来自 4 GiB RTX 3050 Laptop + 31.6 GiB RAM 上的 Qwen4-35B-A3B IQ4_XS（KVMem + PolyStrata）。按前序会话的 IQ4_XS 阶段开始：
+案例来自 4 GiB RTX 3050 Laptop + 32 GiB RAM 上的 Qwen4-35B-A3B IQ4_XS（KVMem + PolyStrata）。按前序会话的 IQ4_XS 阶段开始：
 
 | 阶段 | 预填充 / 输出 tok/s |
 |---|---:|
@@ -59,34 +59,3 @@ DSH 本地安装：把 `SKILL.md` 放到
 | 本次最终 128K | 最佳 705.7 / 69.6；最近 677.4 / 69.3 |
 
 **边界**：128K 没有可重复双项 +30%；最终配置只是该机器/模型上的最佳折中，不保证其他硬件或模型得到相同数字。详见 `TECHNICAL_REPORT.md`。
-
-## 一键上传到 GitHub
-
-### 方式一：已有空仓库（无需安装 gh）
-
-1. 在 GitHub 网页创建一个**空仓库**（不要勾选添加 README）。
-2. 双击 `一键上传到GitHub.bat`。
-3. 按提示输入仓库地址，例如：
-   ```text
-   https://github.com/<你的用户名>/LowVRAM-KVMem-Polystrata.git
-   ```
-4. 脚本会 `git init`、提交、设置 `origin`、push 到 `main`。Git 认证使用本机 Git Credential Manager；首次可能弹浏览器/凭据窗口。脚本不保存 token。
-5. 如果远端仓库已经有提交（例如创建时自动生成了 README），脚本会先 fetch 并合并远端历史；冲突时保留本地 `pack` 文件。不会强推覆盖远端历史。
-
-> GitHub 仓库名只能包含字母、数字、点（`.`）、连字符（`-`）和下划线（`_`），**不能包含 `&`、空格或中文**。不要使用类似 `LowVRAM_KEMen&Polystrata` 的名字；建议用 `LowVRAM-KVMem-Polystrata`。
-
-### 方式二：命令行
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\upload-github.ps1 `
-  -RepoUrl "https://github.com/<你的用户名>/low-vram-llm-inference-tuning.git"
-```
-
-如果本机已安装并登录 GitHub CLI（`gh auth login`），也可以先不提供 URL，脚本会尝试用 `gh repo create` 创建并推送仓库。
-
-### 上传前注意
-
-- 本仓库没有代选开源许可证。如果希望别人自由复用，请按你的意愿添加 `LICENSE`。
-- 如果仓库已有其他提交或远端，脚本会提示/使用现有 `origin`；不会强推覆盖远程历史。
-- 脚本会读取 Windows 当前用户系统代理（例如 Clash Verge 的本地代理）并仅在本次运行中传给 Git；如果关闭了代理导致无法访问 GitHub，请先打开代理或设置 `HTTPS_PROXY` 后重试。
-- 本仓库不包含模型、二进制或凭据。
